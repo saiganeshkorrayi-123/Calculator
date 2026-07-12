@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="items">
+        <input type="text" class="inputbox" id="display" name="displays" style="font-size: 15px;" placeholder="Clear">
+        <div class="buttons1">
+            <button class="btn1" onclick="addtodisplay('1')"  style="background-color: gray; color: white; border-color: gray;">1</button>
+            <button class="btn1" onclick="addtodisplay('2')"  style="background-color: gray; color: white; border-color: gray;">2</button>
+            <button class="btn1"  onclick="addtodisplay('3')"   style="background-color: gray; color: white; border-color: gray;">3</button>
+            <button class="btn1" onclick="addtodisplay('+')"   style="background-color: gray; color: white; border-color: gray;">+</button>
+        </div>
+        <div class="buttons2">
+            <button class="btn2" onclick="addtodisplay('4')"   style="background-color: gray; color: white; border-color: gray;">4</button>
+            <button class="btn2" onclick="addtodisplay('5')"  style="background-color: gray; color: white; border-color: gray;">5</button>
+            <button class="btn2" onclick="addtodisplay('6')"  style="background-color: gray; color: white; border-color: gray;">6</button>
+            <button class="btn2" onclick="addtodisplay('-')"  style="background-color: gray; color: white; border-color: gray;">-</button>
+        </div>
+        <div class="buttons3">
+            <button class="btn3" onclick="addtodisplay('7')"  style="background-color: gray; color: white; border-color: gray;">7</button>
+            <button class="btn3" onclick="addtodisplay('8')"  style="background-color: gray; color: white; border-color: gray;">8</button>
+            <button class="btn3" onclick="addtodisplay('9')"  style="background-color: gray; color: white; border-color: gray;">9</button>
+            <button class="btn3" onclick="addtodisplay('*')"  style="background-color: gray; color: white; border-color: gray;">*</button>
+        </div>
+        <div class="buttons4">
+            <button class="btn4"  onclick="clear1()"  style="background-color: red; color: white; border-color: red;">C</button>
+            <button class="btn4" onclick="addtodisplay('0')"  onclick="addtodisplay('')"  style="background-color: gray; color: white; border-color: gray;">0</button>
+            <button class="btn4"   onclick="calculate()" style="background-color: blue; color: white; border-color: blue;">=</button>
+            <button class="btn4" onclick="addtodisplay('/')"  style="background-color: gray;color: white; border-color: gray;">/</button>
+        </div>
+
+
+
+    </div>
+    <style>
+        .items{
+            border: 5px solid black;
+            
+            height: 350px;
+            width: 350px;
+            border-radius: 12px;
+            margin: 0;
+            padding: 3px solid black;
+            align-items: center;
+            justify-content: center;
+            margin-left: 150px;
+            margin-top: 100px;
+            background-color: black;
+            border-color: white;
+            position: relative;
+            left: 400px;
+
+            
+            
+        }
+        .inputbox{
+            text-align:right;
+            
+            margin-top: 20px;
+            margin-left: 75px;
+            margin-right: 25px;
+            padding: 8px 65px 20px;
+            border-radius: 13px;
+            border: none;
+            outline: none;
+            border-radius: 15px;
+            position: relative;
+            right: 50px;
+            border-top:none;
+            border-right:none;
+            border-left:none;
+            
+            border-inline: none;
+            color: lightgray;
+            
+           background-color: black;
+             cursor: pointer;
+             border: 3px solid black;
+            
+             
+             
+
+           
+            margin-bottom: solid white;
+        }
+        .buttons1{
+            margin-left: 3px;
+            margin-top: 10px;
+            
+            
+        }
+         .buttons2{
+        margin-left: 3px;
+            margin-top: 10px;
+            
+        }
+         .buttons3{
+          margin-left: 3px;
+            margin-top: 10px;
+            
+        }
+         .buttons4{
+            margin-left: 3px;
+            margin-top: 10px;
+            
+            
+        }
+         .btn1{
+            background-color: solid yellow;
+            color: solid white;
+            border-radius: 10px;
+            padding: 10px 17px;
+            font-size:17px;
+            margin-left: 30px;
+            margin-top: 10px;
+            cursor: pointer;
+            
+           grid-template-columns:repeat(4,1fr);
+           gap:10px;
+           box-shadow: 5px 5px 5px 5px black;
+
+            
+            
+         }
+       
+         .btn2{
+                background-color: solid yellow;
+            color: solid white;
+            border-radius: 10px;
+            padding: 10px 17px;
+            font-size:17px;
+            margin-left: 30px;
+            margin-top: 10px;
+            cursor: pointer;
+            grid-template-columns:repeat(4,1fr);
+           gap:10px;
+
+            
+         }
+            
+        
+         .btn3{
+              background-color: solid gray;
+            color: solid white;
+            border-radius: 10px;
+            padding: 10px 17px;
+            font-size:17px;
+            margin-left: 30px;
+            margin-top: 10px;
+            cursor: pointer;
+             grid-template-columns:repeat(4,1fr);
+           gap:10px;
+
+        }
+         .btn4{
+                 background-color: solid gray;
+            color: solid white;
+            border-radius: 10px;
+            padding: 10px 17px;
+            font-size:17px;
+            margin-left: 30px;
+            margin-top: 10px;
+            cursor: pointer;
+             grid-template-columns:repeat(4,1fr);
+           gap:10px;
+
+        }
+     
+       
+
+    </style>
+    <script>
+       let datainput=document.getElementById('display');
+       function addtodisplay(sample){
+        datainput.value+=sample;
+       }
+       function calculate(data){
+        datainput.value=eval(datainput.value);
+
+       }
+       function clear1(){
+        datainput.value="";
+       }
+    </script>
+</body>
+</html>
+
